@@ -1,0 +1,176 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-weight: 700;
+  font-size: $text-heading-xs;
+  color: $color-surface-alt;
+
+  &:hover {
+    text-decoration: none;
+    color: $color-surface-alt;
+  }
+}
+
+.logoLight {
+  color: $color-canvas;
+
+  &:hover {
+    color: $color-canvas;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $space-section $space-md;
+  overflow-y: auto;
+  background: rgba(9, 30, 66, 0.54);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 480px;
+  background: $color-canvas;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+  outline: none;
+
+  @include down($bp-tablet) {
+    max-width: 100%;
+  }
+}
+
+.lg {
+  max-width: 768px;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding: $space-md $space-xl;
+  border-bottom: $border-thin solid $color-hairline;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.dialogBody {
+  padding: $space-xl;
+}
+
+.closeBtn {
+  @include reset-button;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  font-size: 20px;
+  line-height: 1;
+  color: $color-body;
+
+  &:hover {
+    background: $color-subtle-bg;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-xxxl $space-md;
+  text-align: center;
+  color: $color-body;
+}
+
+.stateTitle {
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid $color-accent-3;
+  border-top-color: $color-primary;
+  border-radius: $radius-full;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: $z-dropdown;
+  min-width: 220px;
+  padding: $space-xxs 0;
+  background: $color-canvas;
+  border: $border-thin solid $color-hairline;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+}
+
+.menuLeft {
+  left: 0;
+  right: auto;
+}
+
+.menuItem {
+  @include reset-button;
+  display: block;
+  width: 100%;
+  padding: $space-xs $space-md;
+  text-align: left;
+  font-size: $text-button-sm;
+  color: $color-surface-alt;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-subtle-bg;
+    text-decoration: none;
+    color: $color-surface-alt;
+  }
+}
+
+.menuDanger {
+  color: $color-danger;
+}
+
+.menuLabel {
+  padding: $space-xs $space-md $space-xxs;
+  font-size: $text-caption;
+  color: $color-muted;
+}
+
+.menuDivider {
+  height: 1px;
+  margin: $space-xxs 0;
+  background: $color-hairline;
+}
