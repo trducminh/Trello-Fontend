@@ -1,0 +1,76 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  height: $nav-height;
+  padding: 0 $space-md;
+  background: $color-canvas;
+  border-bottom: $border-thin solid $color-hairline;
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+}
+
+.search {
+  flex: 1;
+  max-width: 360px;
+  margin-left: auto;
+
+  input {
+    min-height: 36px;
+  }
+
+  @include down($bp-tablet) {
+    max-width: none;
+  }
+}
+
+.switcherLabel {
+  @include truncate;
+  max-width: 160px;
+
+  @include down($bp-tablet) {
+    display: none;
+  }
+}
+
+.avatarBtn {
+  @include reset-button;
+  border-radius: $radius-full;
+  display: inline-flex;
+}
+
+.userInfo {
+  padding: $space-xs $space-md;
+  border-bottom: $border-thin solid $color-hairline;
+  margin-bottom: $space-xxs;
+  font-size: $text-button-sm;
+
+  strong {
+    display: block;
+    color: $color-ink;
+  }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
