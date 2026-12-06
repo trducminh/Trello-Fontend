@@ -1,0 +1,353 @@
+// Global base styles. @use only from an app's global stylesheet, never from CSS modules.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+@include css-custom-properties;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: $text-body;
+  line-height: 1.5;
+  color: $color-body;
+  background: $color-canvas;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: $color-ink;
+  font-weight: 500;
+  margin: 0 0 $space-xs;
+  line-height: 1.33;
+}
+
+h1 {
+  font-size: $text-heading-md;
+}
+
+h2 {
+  font-size: $text-heading-sm;
+}
+
+h3 {
+  font-size: $text-heading-xs;
+}
+
+p {
+  margin: 0 0 $space-xs;
+}
+
+a {
+  color: $color-link-text;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-primary-hover;
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+img {
+  max-width: 100%;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Buttons
+.btn {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xxs;
+  min-height: 36px;
+  padding: $space-xs $space-md;
+  border: $border-thin solid transparent;
+  border-radius: $radius-sm;
+  font-size: $text-button-sm;
+  font-weight: 500;
+  line-height: 1.43;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  background: $color-subtle-bg;
+  color: $color-surface-alt;
+
+  &:hover {
+    background: #dcdfe4;
+    text-decoration: none;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: $color-primary;
+  border-color: $color-primary;
+  color: $color-canvas;
+
+  &:hover {
+    background: $color-primary-hover;
+    border-color: $color-primary-hover;
+    color: $color-canvas;
+  }
+
+  &:active {
+    background: $color-primary-active;
+  }
+}
+
+.btn-outline {
+  background: $color-canvas;
+  border-color: $color-primary;
+  color: $color-link-text;
+
+  &:hover {
+    background: $color-primary-hover;
+    border-color: $color-primary-hover;
+    color: $color-canvas;
+  }
+}
+
+.btn-danger {
+  background: $color-danger;
+  border-color: $color-danger;
+  color: $color-canvas;
+
+  &:hover {
+    background: #ae2e24;
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+
+  &:hover {
+    background: rgba(9, 30, 66, 0.08);
+  }
+}
+
+.btn-block {
+  width: 100%;
+  min-height: 44px;
+}
+
+.btn-sm {
+  min-height: 28px;
+  padding: $space-xxs $space-xs;
+  font-size: $text-caption;
+}
+
+// Forms
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxs;
+  margin-bottom: $space-sm;
+
+  > label,
+  > .label {
+    font-family: $font-form;
+    font-size: $text-label;
+    font-weight: 500;
+    color: $color-ink;
+  }
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: $space-xs $space-sm;
+  font: inherit;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  background: $color-canvas;
+  border: 0;
+  border-radius: $radius-sm;
+  box-shadow: inset 0 0 0 1px $color-input-border;
+
+  &:hover {
+    background: $color-input-hover-bg;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    background: $color-canvas;
+    box-shadow: inset 0 0 0 2px $color-input-focus;
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2px $color-danger;
+  }
+
+  &:disabled {
+    background: rgba(9, 30, 66, 0.03);
+    color: rgba(9, 30, 66, 0.31);
+  }
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field-error {
+  font-size: $text-caption;
+  color: $color-danger;
+}
+
+.alert {
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  font-size: $text-button-sm;
+  margin-bottom: $space-md;
+  border: $border-thin solid;
+}
+
+.alert-error {
+  color: $color-danger;
+  border-color: $color-danger;
+  background: #ffeceb;
+}
+
+.alert-success {
+  color: $color-success;
+  border-color: $color-success;
+  background: #dcfff1;
+}
+
+.muted {
+  color: $color-muted;
+}
+
+// Skeleton loader
+.skeleton {
+  display: block;
+  border-radius: $radius-xs;
+  background: linear-gradient(90deg, #eef0f3 25%, #e2e5ea 37%, #eef0f3 63%);
+  background-size: 400% 100%;
+  animation: tb-shimmer 1.4s ease infinite;
+}
+
+@keyframes tb-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+// Avatar
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-full;
+  background: $color-accent-2;
+  color: $color-canvas;
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-lg {
+  width: 72px;
+  height: 72px;
+  font-size: $text-heading-sm;
+}
+
+// Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 $space-xxs;
+  min-height: 20px;
+  border-radius: $radius-xs;
+  font-size: $text-caption;
+  line-height: 20px;
+  color: $color-body;
+  background: transparent;
+}
+
+.badge-danger {
+  background: $color-danger;
+  color: $color-canvas;
+}
+
+.badge-warning {
+  background: $color-warning;
+  color: $color-canvas;
+}
+
+.badge-success {
+  background: $color-success;
+  color: $color-canvas;
+}
+
+.badge-info {
+  background: $color-accent-3;
+  color: $color-surface-alt;
+}
+
+// Tables
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $text-button-sm;
+
+  th,
+  td {
+    text-align: left;
+    padding: $space-xs $space-sm;
+    border-bottom: $border-thin solid $color-hairline;
+  }
+
+  th {
+    font-weight: 600;
+    color: $color-ink;
+    background: $color-input-hover-bg;
+  }
+}

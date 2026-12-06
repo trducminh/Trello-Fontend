@@ -1,0 +1,111 @@
+// Design tokens from .claude/plans/trello.com-DESIGN.md (TaskBoard brand).
+
+// Colors
+$color-primary: #0065ff;
+$color-primary-hover: #0747a6;
+$color-primary-active: #0052cc;
+$color-link: #669df1;
+$color-link-text: #0052cc;
+$color-canvas: #ffffff;
+$color-surface-alt: #172b4d;
+$color-surface-raised: #16294a;
+$color-on-primary: #000000;
+$color-ink: #000000;
+// DESIGN.md body #A9ABAF / muted #CECFD2 fail WCAG AA on white; kept only as decorative tokens.
+$color-body-design: #a9abaf;
+$color-muted-design: #cecfd2;
+$color-body: #44546f;
+$color-muted: #626f86;
+$color-hairline: #e3e4f2;
+$color-accent-1: #091e42;
+$color-accent-2: #505f79;
+$color-accent-3: #deebff;
+$color-accent-4: #4688ec;
+$color-neutral-1: #eae6ff;
+$color-neutral-2: #1f1f21;
+$color-input-hover-bg: #f7f8f9;
+$color-input-border: rgba(9, 30, 66, 0.14);
+$color-input-focus: #388bff;
+$color-subtle-bg: #f1f2f4;
+
+// Status (not in DESIGN.md; minimal set)
+$color-danger: #c9372c;
+$color-success: #1f845a;
+$color-warning: #b38600;
+
+// Typography
+$font-sans: var(--font-inter, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-form: var(--font-inter, 'Inter'), 'Helvetica Neue', Arial, sans-serif;
+$text-display: 48px;
+$text-heading-lg: 36px;
+$text-heading-md: 24px;
+$text-heading-sm: 20px;
+$text-heading-xs: 16px;
+$text-body: 16px;
+$text-button-sm: 14px;
+$text-label: 13px;
+$text-caption: 12px;
+
+// Spacing (4px base)
+$space-xxs: 4px;
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-lg: 20px;
+$space-xl: 24px;
+$space-xxl: 32px;
+$space-xxxl: 40px;
+$space-section: 48px;
+$space-band: 52px;
+
+// Radius
+$radius-none: 0;
+$radius-xs: 4px;
+$radius-sm: 6px;
+$radius-full: 9999px;
+
+// Borders
+$border-thin: 1px;
+$border-medium: 2px;
+
+// Shadows
+$shadow-sm: rgba(9, 30, 66, 0.15) 0 8px 16px 0;
+$shadow-md: rgba(189, 189, 189, 0.12) 0 0 0 1px, rgba(1, 4, 4, 0.36) 0 8px 12px 0, rgba(1, 4, 4, 0.5) 0 0 1px 1px;
+$shadow-hairline: rgba(189, 189, 189, 0.12) 0 0 0 1px;
+
+// Layout
+$nav-height: 56px;
+$container-max: 1140px;
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-large: 1280px;
+$bp-xl: 1440px;
+
+// Z-index
+$z-base: 1;
+$z-sticky: 20;
+$z-dropdown: 70;
+$z-modal: 80;
+
+@mixin css-custom-properties {
+  :root {
+    --tb-primary: #{$color-primary};
+    --tb-primary-hover: #{$color-primary-hover};
+    --tb-canvas: #{$color-canvas};
+    --tb-surface-alt: #{$color-surface-alt};
+    --tb-ink: #{$color-ink};
+    --tb-body: #{$color-body};
+    --tb-muted: #{$color-muted};
+    --tb-hairline: #{$color-hairline};
+    --tb-accent-3: #{$color-accent-3};
+    --tb-danger: #{$color-danger};
+    --tb-success: #{$color-success};
+    --tb-warning: #{$color-warning};
+    --tb-radius-xs: #{$radius-xs};
+    --tb-radius-sm: #{$radius-sm};
+    --tb-shadow-sm: #{$shadow-sm};
+    --tb-shadow-md: #{$shadow-md};
+    --tb-nav-height: #{$nav-height};
+  }
+}
