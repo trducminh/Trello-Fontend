@@ -1,0 +1,226 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-xl;
+
+  @include up($bp-tablet) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+}
+
+.titleInput {
+  font-size: $text-heading-sm;
+  font-weight: 600;
+  margin-bottom: $space-xxs;
+}
+
+.inList {
+  font-size: $text-button-sm;
+  color: $color-muted;
+  margin-bottom: $space-md;
+}
+
+.section {
+  margin-bottom: $space-xl;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+  margin-bottom: $space-xs;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.description {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  padding: $space-xs $space-sm;
+  background: $color-input-hover-bg;
+  border-radius: $radius-sm;
+  min-height: 48px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  align-items: center;
+  margin-top: $space-xs;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  h3 {
+    font-size: $text-caption;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $color-muted;
+    margin-bottom: $space-xxs;
+  }
+}
+
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxs;
+}
+
+.checkOption {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: $space-xxs;
+  border-radius: $radius-xs;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-subtle-bg;
+  }
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
+
+.chip {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 $space-xs;
+  border-radius: $radius-xs;
+  color: $color-canvas;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  @include truncate;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $text-caption;
+  color: $color-muted;
+  margin-bottom: $space-xs;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 8px;
+  background: $color-subtle-bg;
+  border-radius: $radius-xs;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: $color-primary;
+  transition: width 0.2s ease;
+}
+
+.progressDone {
+  background: $color-success;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: $space-xxs 0;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.itemText {
+  @include reset-button;
+  flex: 1;
+  text-align: left;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  padding: $space-xxs;
+  border-radius: $radius-xs;
+  word-break: break-word;
+
+  &:hover {
+    background: $color-subtle-bg;
+  }
+}
+
+.itemDone {
+  text-decoration: line-through;
+  color: $color-muted;
+}
+
+.checklist {
+  margin-bottom: $space-md;
+}
+
+.attachment,
+.comment {
+  display: flex;
+  gap: $space-sm;
+  padding: $space-xs 0;
+  border-bottom: $border-thin solid $color-hairline;
+  font-size: $text-button-sm;
+}
+
+.attachmentInfo,
+.commentBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    color: $color-ink;
+    word-break: break-word;
+  }
+}
+
+.commentText {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: $color-ink;
+  margin: $space-xxs 0;
+}
+
+.small {
+  font-size: $text-caption;
+  color: $color-muted;
+}
+
+.linkBtn {
+  @include reset-button;
+  font-size: $text-caption;
+  color: $color-link-text;
+  text-decoration: underline;
+  margin-right: $space-xs;
+}
