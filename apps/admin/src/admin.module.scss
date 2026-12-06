@@ -1,0 +1,179 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+
+  @include down($bp-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background: $color-surface-alt;
+  color: $color-canvas;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-weight: 700;
+  margin-bottom: $space-md;
+}
+
+.navLink {
+  display: block;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-sm;
+  color: $color-canvas;
+  font-size: $text-button-sm;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: $color-canvas;
+    text-decoration: none;
+  }
+}
+
+.active {
+  background: $color-primary;
+
+  &:hover {
+    background: $color-primary;
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.userBox {
+  font-size: $text-caption;
+  opacity: 0.9;
+  word-break: break-all;
+}
+
+.logout {
+  @include reset-button;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-sm;
+  background: rgba(255, 255, 255, 0.12);
+  color: $color-canvas;
+  font-size: $text-button-sm;
+  text-align: left;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.main {
+  padding: $space-xl $space-md $space-section;
+  max-width: $container-max;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include up($bp-desktop) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  @include card-surface;
+  padding: $space-md;
+
+  span {
+    display: block;
+    font-size: $text-button-sm;
+    color: $color-muted;
+  }
+
+  strong {
+    font-size: $text-heading-lg;
+    font-weight: 500;
+    color: $color-ink;
+  }
+}
+
+.toolbar {
+  display: flex;
+  gap: $space-xs;
+  margin-bottom: $space-md;
+
+  :global(.input) {
+    max-width: 360px;
+  }
+}
+
+.tableWrap {
+  @include card-surface;
+  overflow-x: auto;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-xs;
+  margin-top: $space-md;
+  font-size: $text-button-sm;
+}
+
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+  background: $color-surface-alt;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 380px;
+  padding: $space-xxl $space-xl;
+  background: $color-canvas;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+
+  h1 {
+    text-align: center;
+    font-size: $text-heading-sm;
+    margin-bottom: $space-xl;
+  }
+}
+
+.center {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: $space-sm;
+}
