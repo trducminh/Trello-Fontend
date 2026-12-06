@@ -1,0 +1,400 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+$list-width: 272px;
+
+.board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - #{$nav-height});
+  background: $color-primary;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  padding: $space-xs $space-md;
+  background: rgba(0, 0, 0, 0.32);
+  color: $color-canvas;
+}
+
+.boardName {
+  @include reset-button;
+  padding: $space-xxs $space-xs;
+  border-radius: $radius-xs;
+  font-size: $text-heading-sm;
+  font-weight: 700;
+  color: $color-canvas;
+  max-width: 100%;
+  @include truncate;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.nameInput {
+  font-size: $text-heading-sm;
+  font-weight: 700;
+  max-width: 320px;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  margin-left: auto;
+  align-items: center;
+}
+
+.hbtn {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xxs;
+  min-height: 32px;
+  padding: $space-xxs $space-sm;
+  border-radius: $radius-xs;
+  background: rgba(255, 255, 255, 0.2);
+  color: $color-canvas;
+  font-size: $text-button-sm;
+  font-weight: 500;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.32);
+    color: $color-canvas;
+    text-decoration: none;
+  }
+
+  &[aria-pressed='true'] {
+    background: $color-canvas;
+    color: $color-surface-alt;
+  }
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $space-xs;
+  padding: $space-sm $space-md;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: $border-thin solid $color-hairline;
+
+  :global(.field) {
+    margin: 0;
+    min-width: 140px;
+    flex: 1 1 140px;
+  }
+
+  @include up($bp-desktop) {
+    :global(.field) {
+      flex: 0 1 180px;
+    }
+  }
+}
+
+.filterStatus {
+  font-size: $text-button-sm;
+  color: $color-surface-alt;
+  font-weight: 500;
+  align-self: center;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  padding: $space-sm $space-md $space-md;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.list {
+  flex: 0 0 $list-width;
+  width: $list-width;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - #{$nav-height} - 100px);
+  background: $color-subtle-bg;
+  border-radius: $radius-sm;
+}
+
+.listDragging {
+  opacity: 0.5;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  gap: $space-xxs;
+  padding: $space-xs $space-xs $space-xxs;
+}
+
+.dragHandle {
+  @include reset-button;
+  width: 24px;
+  height: 28px;
+  border-radius: $radius-xs;
+  color: $color-muted;
+  cursor: grab;
+  touch-action: none;
+
+  &:hover {
+    background: rgba(9, 30, 66, 0.08);
+  }
+}
+
+.listName {
+  @include reset-button;
+  flex: 1;
+  min-width: 0;
+  padding: $space-xxs;
+  border-radius: $radius-xs;
+  text-align: left;
+  font-size: $text-button-sm;
+  font-weight: 600;
+  color: $color-surface-alt;
+  @include truncate;
+
+  &:hover {
+    background: rgba(9, 30, 66, 0.08);
+  }
+}
+
+.listCount {
+  font-size: $text-caption;
+  color: $color-muted;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: $space-xxs $space-xs;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  overflow-y: auto;
+  min-height: 8px;
+}
+
+.card {
+  position: relative;
+  background: $color-canvas;
+  border-radius: $radius-sm;
+  box-shadow: 0 1px 1px rgba(9, 30, 66, 0.25);
+}
+
+.cardDragging {
+  opacity: 0.4;
+}
+
+.cardBody {
+  display: block;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover {
+    box-shadow: inset 0 0 0 2px $color-input-focus;
+  }
+
+  &:focus-visible {
+    outline: $border-medium solid $color-primary;
+    outline-offset: 0;
+  }
+}
+
+.cardTitle {
+  display: block;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  word-break: break-word;
+  margin-bottom: $space-xxs;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xxs;
+  margin-bottom: $space-xxs;
+}
+
+.labelChip {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 40px;
+  padding: 0 $space-xs;
+  border-radius: $radius-xs;
+  color: $color-canvas;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  @include truncate;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xxs;
+}
+
+.priority {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 $space-xxs;
+  border-radius: $radius-xs;
+  border: $border-thin solid currentColor;
+}
+
+.prio-LOW {
+  color: $color-muted;
+}
+
+.prio-MEDIUM {
+  color: $color-primary-active;
+}
+
+.prio-HIGH {
+  color: #a54800;
+}
+
+.prio-URGENT {
+  color: $color-danger;
+}
+
+.members {
+  display: flex;
+  margin-left: auto;
+
+  :global(.avatar) {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    margin-left: -4px;
+    border: 2px solid $color-canvas;
+  }
+}
+
+.composer {
+  padding: $space-xxs $space-xs $space-xs;
+}
+
+.composerForm {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  textarea {
+    min-height: 64px;
+  }
+}
+
+.composerActions {
+  display: flex;
+  gap: $space-xs;
+  align-items: center;
+}
+
+.addBtn {
+  @include reset-button;
+  width: 100%;
+  padding: $space-xs;
+  border-radius: $radius-sm;
+  text-align: left;
+  font-size: $text-button-sm;
+  color: $color-body;
+
+  &:hover {
+    background: rgba(9, 30, 66, 0.08);
+    color: $color-surface-alt;
+  }
+}
+
+.addList {
+  flex: 0 0 $list-width;
+  padding: $space-xs;
+  border-radius: $radius-sm;
+  background: rgba(255, 255, 255, 0.24);
+
+  .addBtn {
+    color: $color-canvas;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: $color-canvas;
+    }
+  }
+}
+
+.addListForm {
+  background: $color-subtle-bg;
+  border-radius: $radius-sm;
+  padding: $space-xs;
+}
+
+.overlay {
+  width: $list-width - 16px;
+  padding: $space-xs $space-sm;
+  background: $color-canvas;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+  transform: rotate(3deg);
+  font-size: $text-button-sm;
+  color: $color-ink;
+}
+
+.boardError {
+  padding: $space-section $space-md;
+  background: $color-canvas;
+}
+
+.toast {
+  position: fixed;
+  bottom: $space-md;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $z-modal;
+  max-width: calc(100% - 32px);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  padding: $space-xs 0;
+  border-bottom: $border-thin solid $color-hairline;
+
+  :global(.input) {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.labelColors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xxs;
+}
+
+.colorDot {
+  @include reset-button;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-xs;
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px $color-canvas, 0 0 0 4px $color-surface-alt;
+  }
+}
