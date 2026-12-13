@@ -16,6 +16,9 @@ COPY . .
 # API_ORIGIN is baked into rewrites at build time; in prod Nginx usually routes /api first.
 ARG API_ORIGIN=http://api:4000
 ENV API_ORIGIN=$API_ORIGIN
+# Empty = Socket.IO on the same origin (Nginx proxies /api/socket.io/).
+ARG NEXT_PUBLIC_SOCKET_URL=
+ENV NEXT_PUBLIC_SOCKET_URL=$NEXT_PUBLIC_SOCKET_URL
 RUN npm run build -w apps/web
 
 FROM node:20-alpine AS runner

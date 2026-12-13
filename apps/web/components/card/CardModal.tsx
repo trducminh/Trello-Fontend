@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { PRIORITIES, PRIORITY_LABEL, actionErrorMessage, api, type BoardDetail, type CardDetail, type Priority } from '@taskboard/ui';
 import { qk, useCard, useInvalidate } from '@/lib/queries';
+import { ActivityList } from '../ActivityList';
 import { ErrorState, Modal, Skeleton } from '../ui';
 import { AttachmentsSection, ChecklistsSection, CommentsSection, type Run } from './CardSections';
 import s from './card.module.scss';
@@ -12,19 +14,26 @@ const toLocalInput = (iso: string | null) => (iso ? format(new Date(iso), "yyyy-
 
 export function CardModal({ cardId, board, onClose }: { cardId: string; board: BoardDetail; onClose: () => void }) {
   const { data: card, isLoading, error, refetch } = useCard(cardId);
+  const qc = useQueryClient();
   const invalidate = useInvalidate();
   const [actionError, setActionError] = useState('');
 
-  const run: Run = async (fn) => {
+  const run: Run = async (fn, removed = false) => {
+    let gone = false;
     setActionError('');
     try {
       await fn();
+      gone = removed;
       return true;
     } catch (err) {
       setActionError(actionErrorMessage(err));
       return false;
     } finally {
-      await invalidate(qk.card(cardId), qk.board(board.id));
+      // A deleted card would answer 404: mark it stale without refetching.
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: qk.card(cardId), refetchType: gone ? 'none' : 'active' }),
+        invalidate(qk.board(board.id)),
+      ]);
     }
   };
 
@@ -114,7 +123,7 @@ function CardBody({ card, board, run, onClose }: { card: CardDetail; board: Boar
                 if (await patch({ description: desc.trim() ? desc : null })) setDescEditing(false);
               }}
             >
-              <textarea className="textarea" aria-label="Mô tả" value={desc} onChange={(e) => setDesc(e.target.value)} autoFocus />
+              <textarea name="card-description" className="textarea" aria-label="Mô tả" value={desc} onChange={(e) => setDesc(e.target.value)} autoFocus />
               <div className={s.row}>
                 <button type="submit" className="btn btn-primary btn-sm">
                   Lưu
@@ -132,6 +141,12 @@ function CardBody({ card, board, run, onClose }: { card: CardDetail; board: Boar
         <ChecklistsSection card={card} run={run} />
         <AttachmentsSection card={card} run={run} isBoardAdmin={board.myRole === 'ADMIN'} />
         <CommentsSection card={card} run={run} />
+        <section className={s.section} aria-labelledby="sec-activity">
+          <div className={s.sectionHead}>
+            <h3 id="sec-activity">Hoạt động</h3>
+          </div>
+          <ActivityList scope="card" id={card.id} />
+        </section>
       </div>
 
       <aside className={s.side} aria-label="Thuộc tính thẻ">
@@ -145,6 +160,7 @@ function CardBody({ card, board, run, onClose }: { card: CardDetail; board: Boar
                 <label className={s.checkOption}>
                   <input
                     type="checkbox"
+                    name="card-members"
                     checked={memberIds.has(m.userId)}
                     onChange={(e) =>
                       run(() =>
@@ -170,6 +186,7 @@ function CardBody({ card, board, run, onClose }: { card: CardDetail; board: Boar
                 <label className={s.checkOption}>
                   <input
                     type="checkbox"
+                    name="card-labels"
                     checked={labelIds.has(l.id)}
                     onChange={(e) =>
                       run(() => (e.target.checked ? api.post(`/cards/${card.id}/labels`, { labelId: l.id }) : api.del(`/cards/${card.id}/labels/${l.id}`)))
@@ -251,7 +268,7 @@ function CardBody({ card, board, run, onClose }: { card: CardDetail; board: Boar
               type="button"
               className="btn btn-danger btn-sm"
               onClick={async () => {
-                if (window.confirm(`Xóa vĩnh viễn thẻ "${card.title}"?`) && (await run(() => api.del(`/cards/${card.id}`)))) onClose();
+                if (window.confirm(`Xóa vĩnh viễn thẻ "${card.title}"?`) && (await run(() => api.del(`/cards/${card.id}`), true))) onClose();
               }}
             >
               Xóa thẻ

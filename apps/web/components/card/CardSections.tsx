@@ -7,7 +7,7 @@ import { MAX_UPLOAD_BYTES, api, downloadBlob, formatBytes, useAuth, type CardDet
 import { Avatar } from '../ui';
 import s from './card.module.scss';
 
-export type Run = (fn: () => Promise<unknown>) => Promise<boolean>;
+export type Run = (fn: () => Promise<unknown>, removed?: boolean) => Promise<boolean>;
 
 const fmt = (d: string) => format(new Date(d), 'dd/MM/yyyy HH:mm');
 
@@ -35,6 +35,7 @@ function EditableText({ value, label, onSave, className }: { value: string; labe
   };
   return (
     <input
+      name="edit-text"
       className="input"
       aria-label={label}
       value={draft}
@@ -59,7 +60,7 @@ function AddForm({ placeholder, button, onAdd }: { placeholder: string; button: 
         if (value.trim() && (await onAdd(value.trim()))) setValue('');
       }}
     >
-      <input className="input" style={{ flex: 1, minWidth: 160 }} value={value} placeholder={placeholder} aria-label={placeholder} onChange={(e) => setValue(e.target.value)} />
+      <input name="new-entry" className="input" style={{ flex: 1, minWidth: 160 }} value={value} placeholder={placeholder} aria-label={placeholder} onChange={(e) => setValue(e.target.value)} />
       <button type="submit" className="btn btn-sm">
         {button}
       </button>
@@ -92,6 +93,7 @@ function ChecklistBlock({ checklist, run }: { checklist: Checklist; run: Run }) 
           <li key={item.id} className={s.item}>
             <input
               type="checkbox"
+              name="checklist-item"
               checked={item.isCompleted}
               aria-label={`Hoàn thành: ${item.content}`}
               onChange={(e) => run(() => api.patch(`/checklist-items/${item.id}`, { isCompleted: e.target.checked }))}
@@ -243,7 +245,7 @@ export function CommentsSection({ card, run }: { card: CardDetail; run: Run }) {
                     if (draft.trim() && (await run(() => api.patch(`/comments/${c.id}`, { content: draft.trim() })))) setEditing(null);
                   }}
                 >
-                  <textarea className="textarea" aria-label="Sửa bình luận" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus style={{ minHeight: 64 }} />
+                  <textarea name="edit-comment" className="textarea" aria-label="Sửa bình luận" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus style={{ minHeight: 64 }} />
                   <div className={s.row}>
                     <button type="submit" className="btn btn-primary btn-sm">
                       Lưu

@@ -117,6 +117,27 @@ export function Skeleton({ width = '100%', height = 16, style }: { width?: numbe
   return <span className="skeleton" style={{ width, height, ...style }} aria-hidden="true" />;
 }
 
+/** Closes a popover on outside click or Escape. */
+export function useDismiss(open: boolean, wrap: React.RefObject<HTMLElement>, close: () => void) {
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) closeRef.current();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeRef.current();
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, wrap]);
+}
+
 export interface MenuItem {
   label: string;
   onSelect?: () => void;
@@ -143,21 +164,7 @@ export function Dropdown({
   const wrap = useRef<HTMLDivElement>(null);
   const menuId = useId();
 
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+  useDismiss(open, wrap, () => setOpen(false));
 
   return (
     <div className={s.menuWrap} ref={wrap}>

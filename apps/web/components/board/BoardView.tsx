@@ -19,6 +19,7 @@ import { SortableContext, horizontalListSortingStrategy, sortableKeyboardCoordin
 import { actionErrorMessage, api, errorMessage, moveCard, moveItem, neighbours, type BoardDetail, type CardSummary, type ListDto } from '@taskboard/ui';
 import { isFilterActive, toSearchQuery, useBoardFilter } from '@/lib/boardFilter';
 import { qk, useBoard, useInvalidate } from '@/lib/queries';
+import { useBoardRealtime } from '@/lib/realtime';
 import { useDebounced } from '@/lib/useDebounced';
 import { CardModal } from '../card/CardModal';
 import { ErrorState, Skeleton } from '../ui';
@@ -64,6 +65,7 @@ export function BoardView({ boardId }: { boardId: string }) {
   const [toast, setToast] = useState('');
   const [active, setActive] = useState<DndId | null>(null);
   const snapshot = useRef<BoardDetail | null>(null);
+  useBoardRealtime(boardId, active !== null);
 
   useEffect(() => {
     resetFilter();
@@ -87,18 +89,22 @@ export function BoardView({ boardId }: { boardId: string }) {
   const visible = useMemo(() => (filterActive && search.data ? new Set(search.data.map((c) => c.id)) : null), [filterActive, search.data]);
 
   const run = useCallback(
-    async (fn: () => Promise<unknown>) => {
+    async (fn: () => Promise<unknown>, removed = false) => {
+      let gone = false;
       try {
         await fn();
+        gone = removed;
         return true;
       } catch (err) {
         setToast(actionErrorMessage(err));
         return false;
       } finally {
-        await invalidate(qk.board(boardId));
+        // A deleted board would answer 404: mark it stale without refetching.
+        if (gone) await qc.invalidateQueries({ queryKey: qk.board(boardId), refetchType: 'none' });
+        else await invalidate(qk.board(boardId));
       }
     },
-    [boardId, invalidate],
+    [boardId, invalidate, qc],
   );
 
   const actions: BoardActions = useMemo(

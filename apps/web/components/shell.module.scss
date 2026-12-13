@@ -74,3 +74,171 @@
   flex-direction: column;
   min-width: 0;
 }
+
+.bellWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bell {
+  @include reset-button;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  color: $color-body;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: $color-subtle-bg;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 $space-xxs;
+  border-radius: $radius-sm;
+  background: $color-danger;
+  color: $color-canvas;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: $z-dropdown;
+  width: 360px;
+  max-height: min(480px, calc(100vh - 72px));
+  overflow-y: auto;
+  background: $color-canvas;
+  border: $border-thin solid $color-hairline;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+
+  @include down($bp-tablet) {
+    position: fixed;
+    top: $nav-height;
+    left: $space-md;
+    right: $space-md;
+    width: auto;
+  }
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+  padding: $space-sm $space-md;
+  border-bottom: $border-thin solid $color-hairline;
+
+  h2 {
+    margin: 0;
+    font-size: $text-heading-xs;
+  }
+}
+
+.panelLoading {
+  display: grid;
+  gap: $space-xs;
+  padding: $space-md;
+}
+
+.panelEmpty {
+  margin: 0;
+  padding: $space-xl $space-md;
+  text-align: center;
+  font-size: $text-button-sm;
+  color: $color-muted;
+}
+
+.panelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panelMore {
+  padding: $space-sm $space-md;
+  text-align: center;
+}
+
+.notif {
+  @include reset-button;
+  display: block;
+  width: 100%;
+  padding: $space-sm $space-md;
+  border-bottom: $border-thin solid $color-hairline;
+  text-align: left;
+  font-size: $text-button-sm;
+  color: $color-ink;
+  word-break: break-word;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-subtle-bg;
+  }
+}
+
+.notifUnread {
+  background: $color-accent-3;
+}
+
+.notifExcerpt,
+.notifMeta {
+  display: block;
+  margin-top: $space-xxs;
+  font-size: $text-caption;
+  color: $color-body;
+}
+
+.toaster {
+  position: fixed;
+  right: $space-md;
+  bottom: $space-md;
+  z-index: $z-modal + 1;
+  display: grid;
+  gap: $space-xs;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-xs;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background: $color-surface-alt;
+  box-shadow: $shadow-sm;
+  font-size: $text-button-sm;
+}
+
+.toastText {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+
+  &,
+  &:hover {
+    color: $color-canvas;
+  }
+}
+
+.toastClose {
+  @include reset-button;
+  color: $color-canvas;
+  font-size: 18px;
+  line-height: 1;
+}

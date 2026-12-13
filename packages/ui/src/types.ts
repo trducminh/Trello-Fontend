@@ -168,6 +168,65 @@ export interface Stats {
   byPriority: Record<Priority, number>;
 }
 
+export type ActivityAction =
+  | 'card.created'
+  | 'card.moved'
+  | 'card.updated'
+  | 'card.archived'
+  | 'card.deleted'
+  | 'card.member_added'
+  | 'card.member_removed'
+  | 'comment.created'
+  | 'checklist_item.completed'
+  | 'attachment.added'
+  | 'list.created'
+  | 'list.renamed'
+  | 'list.archived'
+  | 'list.moved'
+  | 'board.updated';
+
+export interface Activity {
+  id: string;
+  action: ActivityAction;
+  createdAt: string;
+  actor: User;
+  boardId: string;
+  card: { id: string; title: string } | null;
+  meta: Record<string, unknown>;
+}
+
+export interface CursorPage<T> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+export type NotificationType = 'CARD_ASSIGNED' | 'COMMENT_ADDED' | 'DUE_SOON';
+
+export interface Notification {
+  id: string;
+  type: NotificationType;
+  createdAt: string;
+  readAt: string | null;
+  actor: User | null;
+  board: { id: string; name: string };
+  card: { id: string; title: string };
+  data: { excerpt?: string; dueDate?: string };
+}
+
+export interface BoardChangedEvent {
+  boardId: string;
+  entity: 'board' | 'list' | 'card' | 'label' | 'member' | 'comment' | 'checklist' | 'attachment';
+  action: 'created' | 'updated' | 'moved' | 'deleted' | 'archived';
+  entityId: string;
+  cardId?: string;
+  actorId: string;
+}
+
+export interface BoardDeletedEvent {
+  boardId: string;
+  actorId: string;
+}
+
 export interface AdminStats {
   users: number;
   workspaces: number;

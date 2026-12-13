@@ -1,0 +1,32 @@
+@use 'tokens' as *;
+
+.list {
+  list-style: none;
+  margin: 0 0 $space-sm;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  gap: $space-sm;
+  padding: $space-xs 0;
+  border-bottom: $border-thin solid $color-hairline;
+  font-size: $text-button-sm;
+  color: $color-body;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+
+  strong {
+    color: $color-ink;
+  }
+}
+
+.time {
+  display: block;
+  font-size: $text-caption;
+  color: $color-muted;
+}

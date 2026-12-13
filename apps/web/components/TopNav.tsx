@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { logout, useAuth } from '@taskboard/ui';
 import { useBoardFilter } from '@/lib/boardFilter';
 import { useWorkspaces } from '@/lib/queries';
+import { NotificationBell } from './NotificationBell';
 import { Avatar, Dropdown, Logo, menuStyles } from './ui';
 import s from './shell.module.scss';
 
@@ -73,6 +74,7 @@ export function TopNav() {
           }}
         />
       </form>
+      {user && <NotificationBell />}
       {user && (
         <Dropdown
           label="Menu tài khoản"

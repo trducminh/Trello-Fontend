@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { LABEL_COLORS, PRIORITIES, PRIORITY_LABEL, api, errorMessage, type BoardDetail, type DueFilter, type Label, type Priority } from '@taskboard/ui';
 import { useBoardFilter } from '@/lib/boardFilter';
 import { qk, useInvalidate } from '@/lib/queries';
+import { ActivityList } from '../ActivityList';
 import { ColorPicker } from '../CreateModals';
 import { Dropdown, Modal } from '../ui';
 import s from './board.module.scss';
@@ -17,7 +18,7 @@ export function BoardHeader({
   onToggleFilter,
 }: {
   board: BoardDetail;
-  run: (fn: () => Promise<unknown>) => Promise<boolean>;
+  run: (fn: () => Promise<unknown>, removed?: boolean) => Promise<boolean>;
   filterOpen: boolean;
   onToggleFilter: () => void;
 }) {
@@ -26,7 +27,7 @@ export function BoardHeader({
   const isAdmin = board.myRole === 'ADMIN';
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(board.name);
-  const [modal, setModal] = useState<'labels' | 'background' | null>(null);
+  const [modal, setModal] = useState<'labels' | 'background' | 'activity' | null>(null);
 
   async function saveName() {
     setEditing(false);
@@ -39,14 +40,14 @@ export function BoardHeader({
   async function archive() {
     if (!window.confirm(`Lưu trữ bảng "${board.name}"?`)) return;
     if (await run(() => api.patch(`/boards/${board.id}/archive`, { isArchived: true }))) {
-      await invalidate(qk.workspaces);
+      await invalidate(qk.workspaces, qk.workspace(board.workspaceId));
       router.replace(`/w/${board.workspaceId}`);
     }
   }
 
   async function remove() {
     if (!window.confirm(`Xóa vĩnh viễn bảng "${board.name}"? Thao tác không thể hoàn tác.`)) return;
-    if (await run(() => api.del(`/boards/${board.id}`))) {
+    if (await run(() => api.del(`/boards/${board.id}`), true)) {
       await invalidate(qk.workspaces);
       router.replace('/dashboard');
     }
@@ -56,6 +57,7 @@ export function BoardHeader({
     <div className={s.header}>
       {editing ? (
         <input
+          name="board-name"
           className={`input ${s.nameInput}`}
           value={name}
           aria-label="Tên bảng"
@@ -93,6 +95,9 @@ export function BoardHeader({
         <button type="button" className={s.hbtn} onClick={() => setModal('labels')}>
           Nhãn
         </button>
+        <button type="button" className={s.hbtn} onClick={() => setModal('activity')}>
+          Hoạt động
+        </button>
         <Link href={`/b/${board.id}/stats`} className={s.hbtn}>
           Thống kê
         </Link>
@@ -110,6 +115,11 @@ export function BoardHeader({
         )}
       </div>
       {modal === 'labels' && <LabelsManager board={board} run={run} onClose={() => setModal(null)} />}
+      {modal === 'activity' && (
+        <Modal title="Hoạt động của bảng" onClose={() => setModal(null)}>
+          <ActivityList scope="board" id={board.id} onNavigate={() => setModal(null)} />
+        </Modal>
+      )}
       {modal === 'background' && (
         <Modal title="Đổi màu nền" onClose={() => setModal(null)}>
           <ColorPicker
@@ -135,7 +145,7 @@ function LabelRow({ label, run }: { label: Label; run: (fn: () => Promise<unknow
       <span className={s.labelChip} style={{ background: color }} aria-hidden="true">
         {name || ' '}
       </span>
-      <input className="input" value={name} onChange={(e) => setName(e.target.value)} aria-label="Tên nhãn" />
+      <input name="label-name" className="input" value={name} onChange={(e) => setName(e.target.value)} aria-label="Tên nhãn" />
       <ColorDots value={color} onChange={setColor} />
       <button type="button" className="btn btn-primary btn-sm" disabled={!dirty || !name.trim()} onClick={() => run(() => api.patch(`/labels/${label.id}`, { name: name.trim(), color }))}>
         Lưu
@@ -180,7 +190,7 @@ function LabelsManager({ board, run, onClose }: { board: BoardDetail; run: (fn: 
       >
         <h3>Tạo nhãn mới</h3>
         <div className={s.labelRow}>
-          <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Tên nhãn" aria-label="Tên nhãn mới" />
+          <input name="new-label-name" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Tên nhãn" aria-label="Tên nhãn mới" />
           <ColorDots value={color} onChange={setColor} />
           <button type="submit" className="btn btn-primary btn-sm">
             Tạo

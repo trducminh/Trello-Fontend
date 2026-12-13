@@ -50,6 +50,7 @@ export function InlineComposer({
   }
 
   const common = {
+    name: 'composer',
     className: multiline ? 'textarea' : 'input',
     value,
     placeholder,
@@ -137,6 +138,7 @@ export function ListColumn({
         </button>
         {renaming ? (
           <input
+            name="list-name"
             className="input"
             value={name}
             aria-label="Tên danh sách"

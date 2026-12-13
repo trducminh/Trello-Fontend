@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api, useAuth } from '@taskboard/ui';
+import { restoreSession, useAuth } from '@taskboard/ui';
 
 export type SessionStatus = 'checking' | 'authed' | 'guest';
 
@@ -13,12 +13,9 @@ export function useSession(): SessionStatus {
   useEffect(() => {
     if (useAuth.getState().accessToken) return;
     let alive = true;
-    api
-      .renew()
-      .catch(() => undefined)
-      .finally(() => {
-        if (alive) setChecked(true);
-      });
+    restoreSession().finally(() => {
+      if (alive) setChecked(true);
+    });
     return () => {
       alive = false;
     };
