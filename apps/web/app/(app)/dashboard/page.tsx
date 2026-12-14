@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CreateBoardModal, CreateWorkspaceModal } from '@/components/CreateModals';
+import { RecentCards } from '@/components/RecentCards';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui';
 import { useWorkspaces } from '@/lib/queries';
 import s from '../pages.module.scss';
@@ -46,6 +47,8 @@ function Dashboard() {
           </button>
         </div>
       </div>
+
+      {!q && <RecentCards />}
 
       {isLoading ? (
         <DashboardSkeleton />

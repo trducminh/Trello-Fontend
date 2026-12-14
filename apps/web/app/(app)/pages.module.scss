@@ -75,6 +75,32 @@
   }
 }
 
+.recentCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxs;
+  min-width: 0;
+  padding: $space-sm;
+  border: $border-thin solid $color-hairline;
+  border-radius: $radius-sm;
+  color: $color-muted;
+  font-size: $text-button-sm;
+  overflow-wrap: anywhere;
+
+  strong {
+    color: $color-ink;
+  }
+
+  &:hover {
+    border-color: $color-primary;
+    text-decoration: none;
+  }
+}
+
+.recentOverdue {
+  color: $color-danger;
+}
+
 .tileNew {
   @include reset-button;
   justify-content: center;

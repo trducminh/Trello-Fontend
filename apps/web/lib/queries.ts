@@ -11,6 +11,7 @@ import {
   type CardSearchQuery,
   type CursorPage,
   type Notification,
+  type RecentCard,
   type Stats,
   type WorkspaceDetail,
   type WorkspaceSummary,
@@ -18,6 +19,7 @@ import {
 
 export const qk = {
   workspaces: ['workspaces'] as const,
+  recentCards: ['recent-cards'] as const,
   workspace: (id: string) => ['workspace', id] as const,
   workspaceBoards: (id: string, archived: boolean) => ['workspace', id, 'boards', archived] as const,
   workspaceStats: (id: string) => ['workspace', id, 'stats'] as const,
@@ -48,6 +50,10 @@ export function sortBoard(board: BoardDetail): BoardDetail {
 }
 
 export const useWorkspaces = () => useQuery({ queryKey: qk.workspaces, queryFn: () => api.get<WorkspaceSummary[]>('/workspaces') });
+
+// Any card action changes this list, so always refetch when the dashboard opens.
+export const useRecentCards = () =>
+  useQuery({ queryKey: qk.recentCards, queryFn: () => api.get<RecentCard[]>('/users/me/recent-cards'), refetchOnMount: 'always' });
 
 export const useWorkspace = (id: string) =>
   useQuery({ queryKey: qk.workspace(id), queryFn: () => api.get<WorkspaceDetail>(`/workspaces/${id}`) });

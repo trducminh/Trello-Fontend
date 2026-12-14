@@ -25,7 +25,7 @@ export function ArchivedItemsModal({
   }
 
   const row = (kind: 'lists' | 'cards', id: string, name: string, note: string, blocked = false) => (
-    <li key={id} className={s.archivedRow}>
+    <li key={id} className={s.modalRow}>
       <div>
         <strong>{name}</strong>
         <div className="muted">{note}</div>
@@ -47,13 +47,13 @@ export function ArchivedItemsModal({
           {data.lists.length > 0 && (
             <section>
               <h3>Danh sách</h3>
-              <ul className={s.archivedItems}>{data.lists.map((l) => row('lists', l.id, l.name, `${l.cardCount} thẻ`))}</ul>
+              <ul className={s.modalList}>{data.lists.map((l) => row('lists', l.id, l.name, `${l.cardCount} thẻ`))}</ul>
             </section>
           )}
           {data.cards.length > 0 && (
             <section>
               <h3>Thẻ</h3>
-              <ul className={s.archivedItems}>
+              <ul className={s.modalList}>
                 {data.cards.map((c) =>
                   row(
                     'cards',

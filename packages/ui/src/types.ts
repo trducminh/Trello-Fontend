@@ -142,10 +142,23 @@ export interface WorkspaceDetail {
   members: MemberUser[];
 }
 
+export interface BoardMember extends MemberUser {
+  /** Workspace owners and admins are always board admins. */
+  roleLocked: boolean;
+}
+
+export interface RecentCard {
+  id: string;
+  title: string;
+  dueDate: string | null;
+  list: { name: string; isDone: boolean };
+  board: { id: string; name: string; background: string | null };
+}
+
 export interface BoardDetail extends Board {
   workspaceId: string;
   myRole: BoardRole;
-  members: MemberUser[];
+  members: BoardMember[];
   labels: Label[];
   lists: ListDto[];
 }
