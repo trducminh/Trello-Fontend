@@ -24,6 +24,7 @@ import { useDebounced } from '@/lib/useDebounced';
 import { CardModal } from '../card/CardModal';
 import { ErrorState, Skeleton } from '../ui';
 import { BoardHeader, FilterBar } from './BoardHeader';
+import { CalendarView } from './CalendarView';
 import { InlineComposer, ListColumn, type BoardActions } from './ListColumn';
 import s from './board.module.scss';
 
@@ -55,7 +56,9 @@ export function BoardSkeleton() {
 
 export function BoardView({ boardId }: { boardId: string }) {
   const router = useRouter();
-  const cardId = useSearchParams().get('card');
+  const params = useSearchParams();
+  const cardId = params.get('card');
+  const calendar = params.get('view') === 'calendar';
   const qc = useQueryClient();
   const invalidate = useInvalidate();
   const { data: board, isLoading, error, refetch } = useBoard(boardId);
@@ -64,8 +67,9 @@ export function BoardView({ boardId }: { boardId: string }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [active, setActive] = useState<DndId | null>(null);
+  const [calendarDragging, setCalendarDragging] = useState(false);
   const snapshot = useRef<BoardDetail | null>(null);
-  useBoardRealtime(boardId, active !== null);
+  useBoardRealtime(boardId, active !== null || calendarDragging);
 
   useEffect(() => {
     resetFilter();
@@ -108,8 +112,8 @@ export function BoardView({ boardId }: { boardId: string }) {
   );
 
   const actions: BoardActions = useMemo(
-    () => ({ run, openCard: (id: string) => router.push(`/b/${boardId}?card=${id}`, { scroll: false }) }),
-    [run, router, boardId],
+    () => ({ run, openCard: (id: string) => router.push(`/b/${boardId}?${calendar ? 'view=calendar&' : ''}card=${id}`, { scroll: false }) }),
+    [run, router, boardId, calendar],
   );
 
   const sensors = useSensors(
@@ -214,32 +218,43 @@ export function BoardView({ boardId }: { boardId: string }) {
 
   return (
     <div className={s.board} style={{ background: board.background || undefined }}>
-      <BoardHeader board={board} run={run} filterOpen={filterOpen || filterActive} onToggleFilter={() => setFilterOpen((o) => !o)} />
+      <BoardHeader
+        board={board}
+        run={run}
+        filterOpen={filterOpen || filterActive}
+        onToggleFilter={() => setFilterOpen((o) => !o)}
+        calendar={calendar}
+        onToggleCalendar={() => router.push(calendar ? `/b/${boardId}` : `/b/${boardId}?view=calendar`, { scroll: false })}
+      />
       {(filterOpen || filterActive) && (
         <FilterBar board={board} matchCount={visible ? visible.size : null} loading={filterActive && search.isFetching} error={search.error} />
       )}
-      <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={onDragCancel}>
-        <div className={s.canvas}>
-          <SortableContext items={board.lists.map((l) => `list:${l.id}`)} strategy={horizontalListSortingStrategy}>
-            {board.lists.map((l) => (
-              <ListColumn key={l.id} list={l} visible={visible} labels={labels} members={members} dndDisabled={filterActive} actions={actions} />
-            ))}
-          </SortableContext>
-          <div className={s.addList}>
-            <InlineComposer
-              openLabel="+ Thêm danh sách"
-              submitLabel="Thêm danh sách"
-              placeholder="Nhập tên danh sách..."
-              formClassName={s.addListForm}
-              onSubmit={(name) => run(() => api.post(`/boards/${board.id}/lists`, { name }))}
-            />
+      {calendar ? (
+        <CalendarView board={board} visible={visible} openCard={actions.openCard} onDragging={setCalendarDragging} onError={setToast} />
+      ) : (
+        <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={onDragCancel}>
+          <div className={s.canvas}>
+            <SortableContext items={board.lists.map((l) => `list:${l.id}`)} strategy={horizontalListSortingStrategy}>
+              {board.lists.map((l) => (
+                <ListColumn key={l.id} list={l} visible={visible} labels={labels} members={members} dndDisabled={filterActive} actions={actions} />
+              ))}
+            </SortableContext>
+            <div className={s.addList}>
+              <InlineComposer
+                openLabel="+ Thêm danh sách"
+                submitLabel="Thêm danh sách"
+                placeholder="Nhập tên danh sách..."
+                formClassName={s.addListForm}
+                onSubmit={(name) => run(() => api.post(`/boards/${board.id}/lists`, { name }))}
+              />
+            </div>
           </div>
-        </div>
-        <DragOverlay>
-          {activeCard ? <div className={s.overlay}>{activeCard.title}</div> : activeList ? <div className={s.overlay}>{activeList.name}</div> : null}
-        </DragOverlay>
-      </DndContext>
-      {cardId && <CardModal cardId={cardId} board={board} onClose={() => router.push(`/b/${boardId}`, { scroll: false })} />}
+          <DragOverlay>
+            {activeCard ? <div className={s.overlay}>{activeCard.title}</div> : activeList ? <div className={s.overlay}>{activeList.name}</div> : null}
+          </DragOverlay>
+        </DndContext>
+      )}
+      {cardId && <CardModal cardId={cardId} board={board} onClose={() => router.push(calendar ? `/b/${boardId}?view=calendar` : `/b/${boardId}`, { scroll: false })} />}
       {toast && (
         <div className={`alert alert-error ${s.toast}`} role="alert">
           {toast}

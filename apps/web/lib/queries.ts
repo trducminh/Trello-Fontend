@@ -11,11 +11,19 @@ import {
   type CardSearchQuery,
   type CursorPage,
   type Notification,
+  type Paged,
   type RecentCard,
   type Stats,
+  type Ticket,
+  type TicketDetail,
+  type TicketStatus,
+  type Workload,
+  type WorkloadCard,
   type WorkspaceDetail,
   type WorkspaceSummary,
 } from '@taskboard/ui';
+
+type Scope = 'board' | 'workspace';
 
 export const qk = {
   workspaces: ['workspaces'] as const,
@@ -35,6 +43,11 @@ export const qk = {
   notifications: ['notifications'] as const,
   notificationList: ['notifications', 'list'] as const,
   unreadCount: ['notifications', 'unread-count'] as const,
+  workload: (scope: Scope, id: string) => [scope, id, 'workload'] as const,
+  workloadCards: (scope: Scope, id: string, memberId: string) => [scope, id, 'workload', 'cards', memberId] as const,
+  support: ['support'] as const,
+  tickets: (status: string, page: number) => ['support', 'list', status, page] as const,
+  ticket: (id: string) => ['support', id] as const,
 };
 
 const byPosition = <T extends { position: string }>(a: T, b: T) => (a.position < b.position ? -1 : a.position > b.position ? 1 : 0);
@@ -97,6 +110,27 @@ export const useNotifications = () =>
 
 export const useUnreadCount = () =>
   useQuery({ queryKey: qk.unreadCount, queryFn: async () => (await api.get<{ count: number }>('/notifications/unread-count')).count });
+
+// Cards change on other screens, so always refetch when the view opens.
+export const useWorkload = (scope: Scope, id: string) =>
+  useQuery({ queryKey: qk.workload(scope, id), queryFn: () => api.get<Workload>(`/${scope}s/${id}/workload`), refetchOnMount: 'always' });
+
+export const useWorkloadCards = (scope: Scope, id: string, memberId: string) =>
+  useQuery({
+    queryKey: qk.workloadCards(scope, id, memberId),
+    queryFn: () => api.get<WorkloadCard[]>(`/${scope}s/${id}/workload/cards`, { memberId }),
+    refetchOnMount: 'always',
+  });
+
+export const TICKET_PAGE_SIZE = 20;
+
+export const useTickets = (status: TicketStatus | '', page: number) =>
+  useQuery({
+    queryKey: qk.tickets(status, page),
+    queryFn: () => api.get<Paged<Ticket>>('/support/tickets', { status, page, pageSize: TICKET_PAGE_SIZE }),
+  });
+
+export const useTicket = (id: string) => useQuery({ queryKey: qk.ticket(id), queryFn: () => api.get<TicketDetail>(`/support/tickets/${id}`) });
 
 export function useInvalidate() {
   const qc = useQueryClient();

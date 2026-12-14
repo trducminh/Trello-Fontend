@@ -4,10 +4,10 @@
 .shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
 
   @include down($bp-tablet) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -132,6 +132,7 @@
 
 .tableWrap {
   @include card-surface;
+  position: relative; // keeps visually-hidden text inside the scroll area
   overflow-x: auto;
 }
 
@@ -176,4 +177,189 @@
   justify-content: center;
   flex-direction: column;
   gap: $space-sm;
+}
+
+.main h2 {
+  margin: $space-xl 0 $space-sm;
+  font-size: $text-heading-xs;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs;
+  margin: $space-sm 0 $space-md;
+  font-size: $text-button-sm;
+
+  :global(.select),
+  :global(.input) {
+    width: auto;
+  }
+}
+
+.panel {
+  @include card-surface;
+  padding: $space-md;
+  margin-bottom: $space-md;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.scroll {
+  position: relative; // keeps visually-hidden text inside the scroll area
+  overflow-x: auto;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $space-sm $space-md;
+  margin: 0;
+  font-size: $text-button-sm;
+
+  dt {
+    color: $color-muted;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-ink;
+    overflow-wrap: anywhere;
+  }
+}
+
+.metaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.gapLeft {
+  margin-left: $space-xs;
+}
+
+.prose {
+  margin: $space-xs 0 0;
+  color: $color-ink;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  max-width: 85%;
+  margin-bottom: $space-sm;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background: $color-subtle-bg;
+  font-size: $text-button-sm;
+}
+
+.messageStaff {
+  @extend .message;
+  margin-left: auto;
+  background: $color-accent-3;
+}
+
+.navBadge {
+  float: right;
+  padding: 0 $space-xs;
+  border-radius: $radius-xs;
+  background: $color-danger;
+  color: $color-canvas;
+  font-size: $text-caption;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: $space-md;
+}
+
+.chart {
+  @include card-surface;
+  margin: 0;
+  padding: $space-md;
+
+  figcaption {
+    margin-bottom: $space-xs;
+    font-size: $text-button-sm;
+    color: $color-ink;
+  }
+}
+
+.plot {
+  position: relative;
+  padding-top: $space-lg;
+}
+
+.axisMax {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: $text-caption;
+  color: $color-muted;
+}
+
+.bars {
+  display: flex;
+  height: 120px;
+  border-top: $border-thin solid $color-hairline;
+  border-bottom: $border-thin solid $color-input-border;
+}
+
+.barSlot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 1px;
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: $color-primary;
+}
+
+.barActive {
+  @extend .bar;
+  background: $color-primary-hover;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  padding: 0 $space-xs;
+  border-radius: $radius-xs;
+  background: $color-surface-alt;
+  color: $color-canvas;
+  font-size: $text-caption;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.axisX {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $space-xxs;
+  font-size: $text-caption;
+  color: $color-muted;
+}
+
+.details {
+  margin-top: $space-md;
+
+  summary {
+    margin-bottom: $space-xs;
+    cursor: pointer;
+  }
 }

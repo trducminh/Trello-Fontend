@@ -127,6 +127,9 @@ export default function WorkspacePage({ params }: { params: { workspaceId: strin
           <Link href={`/w/${id}/stats`} className="btn">
             Thống kê
           </Link>
+          <Link href={`/w/${id}/workload`} className="btn">
+            Khối lượng công việc
+          </Link>
           <button type="button" className="btn btn-primary" onClick={() => setNewBoard(true)}>
             + Tạo bảng
           </button>

@@ -18,11 +18,15 @@ export function BoardHeader({
   run,
   filterOpen,
   onToggleFilter,
+  calendar,
+  onToggleCalendar,
 }: {
   board: BoardDetail;
   run: (fn: () => Promise<unknown>, removed?: boolean) => Promise<boolean>;
   filterOpen: boolean;
   onToggleFilter: () => void;
+  calendar: boolean;
+  onToggleCalendar: () => void;
 }) {
   const router = useRouter();
   const invalidate = useInvalidate();
@@ -94,6 +98,9 @@ export function BoardHeader({
         <button type="button" className={s.hbtn} aria-pressed={filterOpen} onClick={onToggleFilter}>
           Lọc
         </button>
+        <button type="button" className={s.hbtn} aria-pressed={calendar} onClick={onToggleCalendar}>
+          Lịch
+        </button>
         <button type="button" className={s.hbtn} onClick={() => setModal('members')}>
           Thành viên
         </button>
@@ -108,6 +115,9 @@ export function BoardHeader({
         </button>
         <Link href={`/b/${board.id}/stats`} className={s.hbtn}>
           Thống kê
+        </Link>
+        <Link href={`/b/${board.id}/workload`} className={s.hbtn}>
+          Khối lượng
         </Link>
         {isAdmin && (
           <Dropdown

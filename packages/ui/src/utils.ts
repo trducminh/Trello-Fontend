@@ -1,4 +1,4 @@
-import type { Priority } from './types';
+import type { Priority, TicketStatus, TicketType } from './types';
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
@@ -13,6 +13,27 @@ export const ROLE_LABEL: Record<string, string> = {
   OWNER: 'Chủ sở hữu',
   ADMIN: 'Quản trị',
   MEMBER: 'Thành viên',
+};
+
+export const TICKET_TYPE_LABEL: Record<TicketType, string> = {
+  TECHNICAL: 'Lỗi kỹ thuật',
+  ACCOUNT: 'Tài khoản',
+  FEATURE: 'Chức năng',
+  OTHER: 'Khác',
+};
+
+export const TICKET_STATUS_LABEL: Record<TicketStatus, string> = {
+  PENDING: 'Chờ xử lý',
+  IN_PROGRESS: 'Đang xử lý',
+  WAITING: 'Chờ phản hồi',
+  RESOLVED: 'Đã giải quyết',
+};
+
+export const TICKET_STATUS_BADGE: Record<TicketStatus, string> = {
+  PENDING: 'badge-warning',
+  IN_PROGRESS: 'badge-info',
+  WAITING: 'badge-info',
+  RESOLVED: 'badge-success',
 };
 
 export const BOARD_COLORS = ['#0065FF', '#172B4D', '#1F845A', '#C9372C', '#B38600', '#6E5DC6', '#227D9B', '#505F79'];

@@ -218,7 +218,7 @@ export interface CursorPage<T> {
   nextCursor: string | null;
 }
 
-export type NotificationType = 'CARD_ASSIGNED' | 'COMMENT_ADDED' | 'DUE_SOON';
+export type NotificationType = 'CARD_ASSIGNED' | 'COMMENT_ADDED' | 'DUE_SOON' | 'SUPPORT_REPLY' | 'SUPPORT_STATUS';
 
 export interface Notification {
   id: string;
@@ -226,9 +226,11 @@ export interface Notification {
   createdAt: string;
   readAt: string | null;
   actor: User | null;
-  board: { id: string; name: string };
-  card: { id: string; title: string };
-  data: { excerpt?: string; dueDate?: string };
+  /** Card notifications have board and card; support notifications have ticket. */
+  board: { id: string; name: string } | null;
+  card: { id: string; title: string } | null;
+  ticket: { id: string; code: number; title: string } | null;
+  data: { excerpt?: string; dueDate?: string; status?: TicketStatus };
 }
 
 export interface BoardChangedEvent {
@@ -245,16 +247,125 @@ export interface BoardDeletedEvent {
   actorId: string;
 }
 
-export interface AdminStats {
+export type WorkloadLevel = 'NONE' | 'LOW' | 'NORMAL' | 'HIGH';
+
+export interface WorkloadMember {
+  user: User;
+  /** total = done + inProgress + overdue */
+  total: number;
+  done: number;
+  inProgress: number;
+  overdue: number;
+  byPriority: Record<Priority, number>;
+  level: WorkloadLevel;
+}
+
+export interface Workload {
+  thresholds: { low: number; high: number };
+  summary: { assigned: number; unassigned: number; members: number; overloaded: number };
+  members: WorkloadMember[];
+}
+
+export interface WorkloadCard {
+  id: string;
+  title: string;
+  dueDate: string | null;
+  priority: Priority;
+  list: { name: string; isDone: boolean };
+  board: { id: string; name: string };
+  memberIds: string[];
+}
+
+export type TicketType = 'TECHNICAL' | 'ACCOUNT' | 'FEATURE' | 'OTHER';
+export type TicketStatus = 'PENDING' | 'IN_PROGRESS' | 'WAITING' | 'RESOLVED';
+
+export interface Ticket {
+  id: string;
+  code: number;
+  title: string;
+  type: TicketType;
+  priority: Priority;
+  status: TicketStatus;
+  createdAt: string;
+  resolvedAt: string | null;
+  user: User;
+  assignee: User | null;
+  needsReply: boolean;
+}
+
+export interface TicketAttachment {
+  id: string;
+  messageId: string | null;
+  fileName: string;
+  size: number;
+  mimeType: string;
+}
+
+export interface TicketDetail extends Ticket {
+  description: string;
+  attachments: TicketAttachment[];
+  messages: { id: string; content: string; isStaff: boolean; createdAt: string; author: User; attachments: TicketAttachment[] }[];
+}
+
+export interface TicketStats {
+  counts: Record<TicketStatus, number>;
+  avgResolutionSeconds: number | null;
+}
+
+export interface AnalyticsCounts {
   users: number;
+  activeUsers: number;
   workspaces: number;
   boards: number;
   cards: number;
+  cardsCompleted: number;
+  cardsUpdated: number;
+  attachments: number;
 }
 
-export interface AdminUser extends User {
-  isActive: boolean;
+export type AnalyticsSeriesKey = 'users' | 'activeUsers' | 'workspaces' | 'boards' | 'cards';
+
+export interface Analytics {
+  totals: Record<'users' | 'workspaces' | 'boards' | 'cards' | 'attachments', number>;
+  current: AnalyticsCounts;
+  previous: AnalyticsCounts;
+  /** date = first day of the bucket, YYYY-MM-DD in the requested time zone */
+  series: ({ date: string } & Record<AnalyticsSeriesKey, number>)[];
+}
+
+export type AuditEntity = 'USER' | 'WORKSPACE' | 'BOARD' | 'CARD' | 'SUPPORT';
+
+export interface AuditLog {
+  id: string;
+  actorId: string | null;
+  actorName: string | null;
+  actorEmail: string | null;
+  action: string;
+  entityType: AuditEntity;
+  entityId: string | null;
+  entityName: string | null;
+  result: 'SUCCESS' | 'FAILURE';
+  ip: string | null;
+  meta: Record<string, unknown>;
   createdAt: string;
+}
+
+export type AccountStatus = 'ACTIVE' | 'LOCKED' | 'DISABLED';
+
+export interface AdminUser extends User {
+  status: AccountStatus;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminUserDetail extends AdminUser {
+  emailVerified: boolean;
+  lockedUntil: string | null;
+  restriction: { reason: string | null; at: string | null; by: User | null } | null;
+  unrestrictedAt: string | null;
+  workspaces: { id: string; name: string; role: WorkspaceRole }[];
+  counts: { boardsCreated: number; cardsCreated: number; cardsAssigned: number };
+  history: AuditLog[];
 }
 
 export interface AdminWorkspace {

@@ -303,3 +303,69 @@
   gap: $space-md;
   margin-bottom: $space-md;
 }
+
+.tableWrap {
+  position: relative; // keeps visually-hidden text inside the scroll area
+  overflow-x: auto;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.overdue {
+  color: $color-danger;
+}
+
+.note {
+  margin: $space-sm 0 0;
+  font-size: $text-caption;
+}
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.message {
+  max-width: 85%;
+  margin-bottom: $space-sm;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background: $color-subtle-bg;
+  font-size: $text-button-sm;
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-xxs $space-xs;
+    margin-bottom: $space-xxs;
+    font-size: $text-caption;
+
+    strong {
+      color: $color-ink;
+    }
+  }
+}
+
+.messageMine {
+  margin-left: auto;
+  background: $color-accent-3;
+}
+
+.prose {
+  margin: 0;
+  color: $color-ink;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  margin-top: $space-xs;
+}

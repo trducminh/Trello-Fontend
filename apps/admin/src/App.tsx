@@ -6,6 +6,10 @@ import { api, errorMessage, logout, setAuthFailHandler, useAuth, type AuthRespon
 import { useSession } from './session';
 import { OverviewPage } from './pages/Overview';
 import { UsersPage } from './pages/Users';
+import { UserDetailPage } from './pages/UserDetail';
+import { AuditLogsPage } from './pages/AuditLogs';
+import { SupportPage, useTicketStats } from './pages/Support';
+import { TicketDetailPage } from './pages/TicketDetail';
 import { WorkspacesPage } from './pages/Workspaces';
 import s from './admin.module.scss';
 
@@ -135,6 +139,21 @@ function LoginPage() {
   );
 }
 
+function SupportLink({ className }: { className: (p: { isActive: boolean }) => string }) {
+  const pending = useTicketStats().data?.counts.PENDING ?? 0;
+  return (
+    <NavLink to="/support" className={className}>
+      Hỗ trợ
+      {pending > 0 && (
+        <span className={s.navBadge}>
+          {pending}
+          <span className="visually-hidden"> yêu cầu chờ xử lý</span>
+        </span>
+      )}
+    </NavLink>
+  );
+}
+
 function AdminLayout() {
   const status = useSession();
   const user = useAuth((st) => st.user);
@@ -175,6 +194,10 @@ function AdminLayout() {
         <NavLink to="/workspaces" className={link}>
           Workspaces
         </NavLink>
+        <SupportLink className={link} />
+        <NavLink to="/audit-logs" className={link}>
+          Nhật ký hệ thống
+        </NavLink>
         <div className={s.spacer} />
         <div className={s.userBox}>{user.email}</div>
         <button
@@ -203,7 +226,11 @@ export function App() {
       <Route element={<AdminLayout />}>
         <Route index element={<OverviewPage />} />
         <Route path="users" element={<UsersPage />} />
+        <Route path="users/:id" element={<UserDetailPage />} />
         <Route path="workspaces" element={<WorkspacesPage />} />
+        <Route path="support" element={<SupportPage />} />
+        <Route path="support/:id" element={<TicketDetailPage />} />
+        <Route path="audit-logs" element={<AuditLogsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

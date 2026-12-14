@@ -1,0 +1,241 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Dark enough for white text (WCAG AA).
+$status-soon: #c25100;
+
+.wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: $space-md;
+  background: $color-canvas;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs;
+
+  h2 {
+    margin: 0 $space-xs;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+
+.modes {
+  display: flex;
+  gap: $space-xxs;
+  margin-left: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xxs $space-md;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: $text-caption;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xxs;
+  }
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: $radius-xs;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: $space-md;
+  align-items: start;
+
+  @include down($bp-desktop) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.scroll {
+  position: relative; // keeps visually-hidden text inside the scroll area
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 700px;
+  border-top: $border-thin solid $color-hairline;
+  border-left: $border-thin solid $color-hairline;
+}
+
+.weekday {
+  padding: $space-xxs $space-xs;
+  border-right: $border-thin solid $color-hairline;
+  border-bottom: $border-thin solid $color-hairline;
+  background: $color-input-hover-bg;
+  font-size: $text-caption;
+  font-weight: 600;
+  color: $color-ink;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxs;
+  min-width: 0;
+  min-height: 116px;
+  padding: $space-xxs;
+  border-right: $border-thin solid $color-hairline;
+  border-bottom: $border-thin solid $color-hairline;
+}
+
+.weekCell {
+  min-height: 360px;
+}
+
+.dayCell {
+  min-height: 240px;
+  gap: $space-xs;
+  padding: $space-md;
+  border: $border-thin solid $color-hairline;
+  border-radius: $radius-sm;
+}
+
+.outside {
+  background: $color-input-hover-bg;
+}
+
+.over {
+  background: $color-accent-3;
+}
+
+.dayNumber {
+  @include reset-button;
+  align-self: flex-start;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 $space-xxs;
+  border-radius: $radius-xs;
+  font-size: $text-caption;
+  font-weight: 600;
+
+  &:hover {
+    background: $color-subtle-bg;
+  }
+}
+
+.today,
+.today:hover {
+  background: $color-primary;
+  color: $color-canvas;
+}
+
+.chip {
+  @include reset-button;
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  padding: $space-xxs $space-xs;
+  border-radius: $radius-xs;
+  color: $color-canvas;
+  font-size: $text-caption;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.dragging {
+  opacity: 0.4;
+}
+
+.chipTitle {
+  @include truncate;
+  display: block;
+}
+
+.dayCell .chipTitle {
+  white-space: normal;
+  font-size: $text-button-sm;
+  font-weight: 600;
+}
+
+.chipTime {
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xxs $space-md;
+  margin-top: $space-xxs;
+}
+
+.people {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xxs;
+}
+
+.done {
+  background: $color-success;
+}
+
+.normal {
+  background: $color-primary;
+}
+
+.soon {
+  background: $status-soon;
+}
+
+.overdue {
+  background: $color-danger;
+}
+
+.none {
+  background: $color-accent-2;
+}
+
+.more {
+  @include reset-button;
+  padding: 0 $space-xxs;
+  font-size: $text-caption;
+  text-align: left;
+  color: $color-link-text;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.undated {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxs;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: $space-sm;
+  border: $border-thin solid $color-hairline;
+  border-radius: $radius-sm;
+  font-size: $text-caption;
+
+  h3 {
+    margin: 0;
+  }
+}

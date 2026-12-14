@@ -10,7 +10,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   UNAUTHORIZED: 'Bạn cần đăng nhập để tiếp tục.',
   EMAIL_NOT_VERIFIED: 'Email chưa được xác minh. Vui lòng kiểm tra hộp thư.',
   FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
-  ACCOUNT_DISABLED: 'Tài khoản đã bị vô hiệu hóa. Liên hệ quản trị viên.',
+  ACCOUNT_DISABLED: 'Tài khoản đã bị khóa hoặc vô hiệu hóa. Liên hệ quản trị viên.',
   NOT_FOUND: 'Không tìm thấy dữ liệu.',
   CONFLICT: 'Dữ liệu đã tồn tại.',
   PAYLOAD_TOO_LARGE: 'Tệp quá lớn (tối đa 10 MB).',

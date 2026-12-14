@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import { format } from 'date-fns';
 import { api, errorMessage, type Notification } from '@taskboard/ui';
-import { notificationText } from '@/lib/notificationText';
+import { notificationHref, notificationText } from '@/lib/notificationText';
 import { qk, useInvalidate, useNotifications, useUnreadCount } from '@/lib/queries';
 import { showToast } from '@/lib/toast';
 import { ErrorState, Skeleton, useDismiss } from './ui';
@@ -61,7 +61,7 @@ function NotificationPanel({ unread, onClose }: { unread: number; onClose: () =>
   function openItem(n: Notification) {
     if (!n.readAt) void update(() => api.patch(`/notifications/${n.id}/read`));
     onClose();
-    router.push(`/b/${n.board.id}?card=${n.card.id}`);
+    router.push(notificationHref(n));
   }
 
   return (
@@ -92,7 +92,7 @@ function NotificationPanel({ unread, onClose }: { unread: number; onClose: () =>
                 </span>
                 {n.data.excerpt && <span className={s.notifExcerpt}>{n.data.excerpt}</span>}
                 <span className={s.notifMeta}>
-                  {n.board.name} - {format(new Date(n.createdAt), 'dd/MM/yyyy HH:mm')}
+                  {n.board?.name ?? n.ticket?.title} - {format(new Date(n.createdAt), 'dd/MM/yyyy HH:mm')}
                 </span>
               </button>
             </li>

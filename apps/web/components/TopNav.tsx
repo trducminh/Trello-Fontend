@@ -16,7 +16,7 @@ export function TopNav() {
   const qc = useQueryClient();
   const user = useAuth((st) => st.user);
   const { data: workspaces } = useWorkspaces();
-  const onBoard = pathname.startsWith('/b/') && !pathname.endsWith('/stats');
+  const onBoard = /^\/b\/[^/]+$/.test(pathname);
   const boardQ = useBoardFilter((st) => st.filter.q);
   const setFilter = useBoardFilter((st) => st.set);
   const [q, setQ] = useState('');
@@ -89,6 +89,7 @@ export function TopNav() {
           items={[
             { label: 'Hồ sơ', href: '/profile' },
             { label: 'Đổi mật khẩu', href: '/profile#password' },
+            { label: 'Hỗ trợ', href: '/support' },
             { label: 'Đăng xuất', onSelect: onLogout },
           ]}
         />

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { io, type Socket } from 'socket.io-client';
 import { ApiError, api, useAuth, type BoardChangedEvent, type BoardDeletedEvent, type Notification } from '@taskboard/ui';
-import { notificationText } from './notificationText';
+import { notificationHref, notificationText } from './notificationText';
 import { qk } from './queries';
 import { showToast } from './toast';
 
@@ -64,7 +64,8 @@ export function useRealtimeConnection() {
     };
     const onNotification = (n: Notification) => {
       qc.invalidateQueries({ queryKey: qk.notifications });
-      showToast(notificationText(n), `/b/${n.board.id}?card=${n.card.id}`);
+      if (n.ticket) qc.invalidateQueries({ queryKey: qk.support });
+      showToast(notificationText(n), notificationHref(n));
     };
 
     s.on('connect', onConnect);
