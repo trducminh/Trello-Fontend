@@ -150,6 +150,11 @@ export interface BoardDetail extends Board {
   lists: ListDto[];
 }
 
+export interface ArchivedItems {
+  lists: { id: string; name: string; cardCount: number }[];
+  cards: { id: string; title: string; list: { id: string; name: string; isArchived: boolean } }[];
+}
+
 export interface CardSearchQuery {
   q?: string;
   memberId?: string;

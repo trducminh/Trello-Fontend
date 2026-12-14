@@ -8,6 +8,7 @@ import { useBoardFilter } from '@/lib/boardFilter';
 import { qk, useInvalidate } from '@/lib/queries';
 import { ActivityList } from '../ActivityList';
 import { ColorPicker } from '../CreateModals';
+import { ArchivedItemsModal } from './ArchivedItemsModal';
 import { Dropdown, Modal } from '../ui';
 import s from './board.module.scss';
 
@@ -27,7 +28,7 @@ export function BoardHeader({
   const isAdmin = board.myRole === 'ADMIN';
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(board.name);
-  const [modal, setModal] = useState<'labels' | 'background' | 'activity' | null>(null);
+  const [modal, setModal] = useState<'labels' | 'background' | 'activity' | 'archived' | null>(null);
 
   async function saveName() {
     setEditing(false);
@@ -98,6 +99,9 @@ export function BoardHeader({
         <button type="button" className={s.hbtn} onClick={() => setModal('activity')}>
           Hoạt động
         </button>
+        <button type="button" className={s.hbtn} onClick={() => setModal('archived')}>
+          Đã lưu trữ
+        </button>
         <Link href={`/b/${board.id}/stats`} className={s.hbtn}>
           Thống kê
         </Link>
@@ -120,6 +124,7 @@ export function BoardHeader({
           <ActivityList scope="board" id={board.id} onNavigate={() => setModal(null)} />
         </Modal>
       )}
+      {modal === 'archived' && <ArchivedItemsModal boardId={board.id} run={run} onClose={() => setModal(null)} />}
       {modal === 'background' && (
         <Modal title="Đổi màu nền" onClose={() => setModal(null)}>
           <ColorPicker

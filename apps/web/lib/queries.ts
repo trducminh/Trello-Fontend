@@ -4,6 +4,7 @@ import { useInfiniteQuery, useQuery, useQueryClient, type QueryKey } from '@tans
 import {
   api,
   type Activity,
+  type ArchivedItems,
   type Board,
   type BoardDetail,
   type CardDetail,
@@ -22,6 +23,8 @@ export const qk = {
   workspaceStats: (id: string) => ['workspace', id, 'stats'] as const,
   board: (id: string) => ['board', id] as const,
   boardStats: (id: string) => ['board', id, 'stats'] as const,
+  // Nested under the board key so restoring an item or a realtime change refreshes it.
+  boardArchived: (id: string) => ['board', id, 'archived'] as const,
   boardSearch: (id: string, q: CardSearchQuery) => ['board', id, 'search', q] as const,
   cards: ['card'] as const,
   card: (id: string) => ['card', id] as const,
@@ -57,6 +60,9 @@ export const useWorkspaceBoards = (id: string, archived: boolean) =>
 
 export const useBoard = (id: string) =>
   useQuery({ queryKey: qk.board(id), queryFn: async () => sortBoard(await api.get<BoardDetail>(`/boards/${id}`)) });
+
+export const useArchivedItems = (boardId: string) =>
+  useQuery({ queryKey: qk.boardArchived(boardId), queryFn: () => api.get<ArchivedItems>(`/boards/${boardId}/archived`) });
 
 export const useCard = (id: string | null) =>
   useQuery({ queryKey: qk.card(id ?? ''), queryFn: () => api.get<CardDetail>(`/cards/${id}`), enabled: !!id });
